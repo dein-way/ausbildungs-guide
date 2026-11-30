@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ausbildungs-Guide – Alle Branchen & Berufe</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #0f172a;
+      color: #f8fafc;
+      line-height: 1.6;
+      padding: 20px;
+    }
+    header {
+      text-align: center;
+      max-width: 850px;
+      margin: 20px auto 35px auto;
+    }
+    header h1 {
+      color: #38bdf8;
+      font-size: 2.3rem;
+      margin-bottom: 10px;
+    }
+    header p {
+      color: #94a3b8;
+      font-size: 1.1rem;
+    }
+    .steuerleiste {
+      max-width: 1100px;
+      margin: 0 auto 30px auto;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      align-items: center;
+    }
+    #suchfeld {
+      width: 100%;
+      max-width: 550px;
+      padding: 13px 18px;
+      border-radius: 10px;
+      border: 2px solid #334155;
+      background-color: #1e293b;
+      color: #f8fafc;
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    #suchfeld:focus {
+      border-color: #38bdf8;
+    }
+    .abteilungs-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+    }
+    .tab-btn {
+      padding: 10px 18px;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      background-color: #1e293b;
+      color: #cbd5e1;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: all 0.2s;
+    }
+    .tab-btn:hover {
+      border-color: #38bdf8;
+      color: #fff;
+    }
+    .tab-btn.aktiv {
+      background-color: #38bdf8;
+      color: #0f172a;
+      border-color: #38bdf8;
+      box-shadow: 0 4px 12px rgba(56, 189, 248, 0.3);
+    }
+    .abteilung-titel {
+      max-width: 1100px;
+      margin: 0 auto 20px auto;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #1e293b;
+      color: #e2e8f0;
+      font-size: 1.4rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .treffer-anzahl {
+      font-size: 0.9rem;
+      color: #38bdf8;
+      background: #1e293b;
+      padding: 4px 12px;
+      border-radius: 20px;
+    }
+    .berufe-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 25px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .beruf-karte {
+      background-color: #1e293b;
+      border-radius: 14px;
+      padding: 25px;
+      border: 1px solid #334155;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .beruf-karte:hover {
+      transform: translateY(-4px);
+      border-color: #38bdf8;
+    }
+    .branche-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: bold;
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 12px;
+      align-self: flex-start;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    /* Farben je Abteilung */
+    .tag-it { background-color: #0284c7; color: #fff; }
+    .tag-handwerk { background-color: #d97706; color: #fff; }
+    .tag-handel { background-color: #059669; color: #fff; }
+    .tag-wirtschaft { background-color: #7c3aed; color: #fff; }
+    .tag-bank { background-color: #e11d48; color: #fff; }
+
+    .beruf-karte h2 {
+      color: #f8fafc;
+      font-size: 1.3rem;
+      margin-bottom: 15px;
+    }
+    .info-zeile {
+      margin-bottom: 8px;
+      font-size: 0.93rem;
+    }
+    .info-zeile strong {
+      color: #38bdf8;
+    }
+    .inhalt-box {
+      background-color: #0f172a;
+      padding: 13px;
+      border-radius: 8px;
+      margin-top: 14px;
+      font-size: 0.9rem;
+      color: #cbd5e1;
+      border-left: 3px solid #38bdf8;
+    }
+    footer {
+      text-align: center;
+      margin-top: 50px;
+      color: #64748b;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Ausbildungs-Guide</h1>
+    <p>Wähle eine Abteilung aus oder suche direkt nach einem Beruf, um Infos zu Abschluss, Noten und Inhalten zu sehen.</p>
+  </header>
+
+  <div class="steuerleiste">
+    <input type="text" id="suchfeld" placeholder="Beruf, Fach oder Stichwort suchen (z. B. Bank, Mathe, Programmieren)...">
+    
+    <div class="abteilungs-tabs">
+      <button class="tab-btn aktiv" data-abteilung="alle">Alle Abteilungen</button>
+      <button class="tab-btn" data-abteilung="it">💻 Informatik & IT</button>
+      <button class="tab-btn" data-abteilung="handwerk">🔧 Handwerk & Technik</button>
+      <button class="tab-btn" data-abteilung="handel">🛒 Handel & Verkauf</button>
+      <button class="tab-btn" data-abteilung="wirtschaft">📊 Wirtschaft & Büro</button>
+      <button class="tab-btn" data-abteilung="bank">🏦 Bank & Finanzen</button>
+    </div>
+  </div>
+
+  <div class="abteilung-titel">
+    <span id="aktueller-titel">Alle Abteilungen</span>
+    <span class="treffer-anzahl" id="treffer-zaehler">15 Berufe</span>
+  </div>
+
+  <main class="berufe-grid">
+
+    <!-- ==================== INFORMATIK & IT ==================== -->
+    <div class="beruf-karte" data-abteilung="it">
+      <div>
+        <span class="branche-tag tag-it">Informatik & IT</span>
+        <h2>Fachinformatiker/in – Systemintegration</h2>
+        <div class="info-zeile"><strong>Abschluss:</strong> Meist Realschulabschluss oder Abitur</div>
+        <div class="info-zeile"><strong>Wichtige Fächer/Noten:</strong> Mathe, Informatik, Englisch (Note 2–3 empfohlen)</div>
+        <div class="info-zeile"><strong>Dauer:</strong> 3 Jahre (dual)</div>
+        <div class="info-zeile"><strong>Vergütung (ca.):</strong> 1.050 € – 1.300 € brutto</div>
+      </div>
+      <div class="inhalt-box">
+        <strong>Ausbildungsinhalt:</strong> Netzwerke und Server aufbauen, IT-Systeme verwalten, Hardware einrichten, Störungen beheben und IT-Sicherheit gewährleisten.
+      </div>
+    </div>
+
+    <div class="beruf-karte" data-abteilung="it">
+      <div>
+        <span class="branche-tag tag-it">Informatik & IT</span>
+        <h2>Fachinformatiker/in – Anwendungsentwicklung</h2>
+        <div class="info-zeile"><strong>Abschluss:</strong> Meist Realschulabschluss oder Abitur</div>
+        <div class="info-zeile"><strong>Wichtige Fächer/Noten:</strong> Mathe, Informatik, Englisch (Note 2 empfohlen)</div>
+        <div class="info-zeile"><strong>Dauer:</strong> 3 Jahre (dual)</div>
+        <div class="info-zeile"><strong>Vergütung (ca.):</strong> 1.050 € – 1.300 € brutto</div>
+      </div>
+      <div class="inhalt-box">
+        <strong>Ausbildungsinhalt:</strong> Software, Apps und Websites programmieren, Datenbanken entwerfen, Programme testen und Fehler im Code beheben.
+      </div>
+    </div>
+
+    <div class="beruf-karte" data-abteilung="it">
+      <div>
+        <span class="branche-tag tag-it">Informatik & IT</span>
+        <h2>IT-System-Elektroniker/in</h2>
+        <div class="info-zeile"><strong>Abschluss:</strong> Hauptschul- oder Realschulabschluss</div>
+        <div class="info-zeile"><strong>Wichtige Fächer/Noten:</strong> Physik, Mathe, Technik/Informatik (Note 2–3 empfohlen)</div>
+        <div class="info-zeile"><strong>Dauer:</strong> 3 Jahre (dual)</div>
+        <div class="info-zeile"><strong>Vergütung (ca.):</strong> 1.000 € – 1.250 € brutto</div>
+      </div>
+      <div class="inhalt-box">
+        <strong>Ausbildungsinhalt:</strong> Mischung aus IT und Elektronik: Computer, Telefonanlagen, Kassensysteme und Netzwerke beim Kunden installieren und warten.
+      </div>
+    </div>
+
+    <!-- ==================== HANDWERK & TECHNIK ==================== -->
+    <div class="beruf-karte" data-abteilung="handwerk">
+      <div>
+        <span class="branche-tag tag-handwerk">Handwerk & Technik</span>
+        <h2>Kfz-Mechatroniker/in</h2>
+        <div class="info-zeile"><strong>Abschluss:</strong> Hauptschul- oder Realschulabschluss</div>
+        <div class="info-zeile"><strong>Wichtige Fächer/Noten:</strong> Physik, Mathe, Technik/Werken (Note 2–3 empfohlen)</div>
+        <div class="info-zeile"><strong>Dauer:</strong> 3,5 Jahre (dual)</div>
+        <div class="info-zeile"><strong>Vergütung (ca.):</strong> 950 € – 1.250 € brutto</div>
+      </div>
+      <div class="inhalt-box">
+        <strong>Ausbildungsinhalt:</strong> Autos warten und reparieren, Fehler per Computer auslesen, Bremsen, Motoren, Elektronik und E-Auto-Systeme prüfen.
+      </div>
+    </div>
+
+    <div class="beruf-karte" data-abteilung="handwerk">
+      <div>
+        <span class="branche-tag tag-handwerk">Handwerk & Technik</span>
+        <h2>Elektroniker/in (Energie- & Gebäudetechnik)</h2>
+        <div class="info-zeile"><strong>Abschluss:</strong> Hauptschul- oder Realschulabschluss</div>
+        <div class="info-zeile"><strong>Wichtige Fächer/Noten:</strong> Physik, Mathe, Technik (Note 2–3 empfohlen)</div>
+        <div class="info-zeile"><strong>Dauer:</strong> 3,5 Jahre (dual)</div>
+        <div class="info-zeile"><strong>Vergütung (ca.):</strong> 950 € – 1.250 € brutto</div>
+      </div>
+      <div class="inhalt-box">
+        <strong>Ausbildungsinhalt:</strong> Stromleitungen verlegen, Sicherungskästen anschließen, Smart-Home-Technik, Solaranlagen und E-Ladestationen montieren.
+      </div>
+    </div>
+
+    <div class="beruf-karte" data-abteilung="handwerk">
+      <div>
+        <span class="branche-tag tag-handwerk">Handwerk & Technik</span>
+        <h2>Anlagenmechaniker/in (Sanitär, Heizung, Klima)</h2>
+        <div class="info-zeile"><strong>Abschluss:</strong> Hauptschul- oder Realschulabschluss</div>
+        <div class="info-zeile"><strong>Wichtige Fächer/Noten:</strong> Mathe, Physik, Werken/Technik (Note 3 oder besser)</div>
+        <div class="info-zeile"><strong>Dauer:</strong> 3,5 Jahre (dual)</div>
+        <div class="info-zeile"><strong>Vergütung (ca.):</strong> 950 € – 1.250 € brutto</div>
+      </div>
+      <div class="inhalt-box">
+        <strong>Ausbildungsinhalt:</strong> Moderne Heizungen (z. B. Wärmepumpen), Klimaanlagen, Wasserleitungen und komplette Badezimmer einbauen und warten.
+      </div>
+    </div>
+
+    <!-- ==================== HANDEL & VERKAUF ==================== -->
+    <div class="beruf-karte" data-abteilung="handel">
+      <div>
+        <span class="branche-tag tag-handel">Handel & Verkauf</span>
+        <h2>Kaufmann/-frau im Einzelhandel</h2>
+        <div class="info-zeile"><strong>Abschluss:</strong> Hauptschul- oder Realschulabschluss</div>
+        <div class="info-zeile"><strong>Wichtige Fächer/Noten:</strong> Mathe (Prozentrechnen), Deutsch (Note 3 oder besser)</div>
+        <div class="info-zeile"><strong>Dauer:</strong> 3 Jahre (dual)</div>
+        <div class="info-zeile"><strong>Vergütung (ca.):</strong> 1.000 € – 1.250 € brutto</div>
+      </div>
+      <div class="inhalt-box">
+        <strong>Ausbildungsinhalt:</strong> Kunden beraten, Waren einkaufen und im Laden präsentieren, Kasse und Abrechnungen machen sowie Lagerbestände planen.
+      </div>
+    </div>
+
+    <div class="beruf-karte" data-abteilung="handel">
+      <div>
+        <span class="branche-tag tag-handel">Handel & Verkauf</span>
+        <h2>Verkäufer/in</h2>
+        <div class="info-zeile"><strong>Abschluss:</strong> Hauptschulabschluss (oder höher)</div>
+        <div class="info-zeile"><strong>Wichtige Fächer/Noten:</strong> Deutsch, Mathe (Note 3–4 ausreichend)</div>
+        <div class="info-zeile"><strong>Dauer:</strong> 2 Jahre (dual – danach 3. Jahr zum Einzelhandelskaufmann möglich)</div>
+        <div class="info-zeile"><strong>Vergütung (ca.):</strong> 1.000 € – 1.150 € brutto</div>
+      </div>
+      <div class="inhalt-box">
+        <strong>Ausbildungsinhalt:</strong> Verkaufsgespräche führen, Regale auffüllen, Preise auszeichnen, Kassieren und für Ordnung auf der Verkaufsfläche sorgen.
+      </div>
+    </div>
+
+    <div class="beruf-karte" data-abteilung="handel">
+      <div>
+        <span class="branche-tag tag-handel">Handel & Verkauf</span>
+        <h2>Kaufmann/-frau im E-Commerce</h2>
+        <div class="info-zeile"><strong>Abschluss:</strong> Realschulabschluss oder Abitur</div>
+        <div class="info-zeile"><strong>Wichtige Fächer/Noten:</strong> Mathe, Deutsch, Englisch, Informatik (Note 2–3 empfohlen)</div>
+        <div class="info-zeile"><strong>Dauer:</strong> 3 Jahre (dual)</div>
+        <div class="info-zeile"><strong>Vergütung (ca.):</strong> 1.000 € – 1.250 € brutto</div>
+      </div>
+      <div class="inhalt-box">
+        <strong>Ausbildungsinhalt:</strong> Online-Shops betreuen, Produkte online einstellen, Online-Werbung (Social Media/Google) schalten und Verkaufszahlen auswerten.
+      </div>
+    </div>
+
+    <!-- ==================== WIRTSCHAFT & BÜRO ==================== -->
+    <div class="beruf-karte" data-abteilung="wirtschaft">
+      <div>
+        <span class="branche-tag tag-wirtschaft">Wirtschaft & Büro</span>
+        <h2>Kaufmann/-frau für Büromanagement</h2>
+        <div class="info-zeile"><strong>Abschluss:</strong> Meist Realschulabschluss</div>
+        <div class="info-zeile"><strong>Wichtige Fächer/Noten:</strong> Deutsch, Mathe, Wirtschaft (Note 2–3 empfohlen)</div>
+        <div class="info-zeile"><strong>Dauer:</strong> 3 Jahre (dual)</div>
+        <div class="info-zeile"><strong>Vergütung (ca.):</strong> 1.000 € – 1.250 € brutto</div>
+      </div>
+      <div class="inhalt-box">
+        <strong>Ausbildungsinhalt:</strong> Büroabläufe organisieren, E-Mails und Briefe schreiben, Rechnungen erstellen, Termine planen und Kunden betreuen.
+      </div>
+    </div>
+
+    <div class="beruf-karte" data-abteilung="wirtschaft">
+      <div>
+        <span class="branche-tag tag-wirtschaft">Wirtschaft & Büro</span>
+        <h2>Industriekaufmann/-frau</h2>
+        <div class="info-zeile"><strong>Abschluss:</strong> Realschulabschluss oder Abitur</div>
+        <div class="info-zeile"><strong>Wichtige Fächer/Noten:</strong> Mathe, Deutsch, Englisch, Wirtschaft (Note 2 empfohlen)</div>
+        <div class="info-zeile"><strong>Dauer:</strong> 3 Jahre (dual)</div>
+        <div class="info-zeile"><strong>Vergütung (ca.):</strong> 1.100 € – 1.350 € brutto</div>
+      </div>
+      <div class="inhalt-box">
+        <strong>Ausbildungsinhalt:</strong> Alle kaufmännischen Bereiche einer Firma durchlaufen: Material einkaufen, Produktion planen, Produkte verkaufen und Buchhaltung.
+      </div>
+    </div>
+
+    <div class="beruf-karte" data-abteilung="wirtschaft">
+      <div>
+        <span class="branche-tag tag-wirtschaft">Wirtschaft & Büro</span>
+        <h2>Kaufmann/-frau für Spedition & Logistikdienstleistung</h2>
+        <div class="info-zeile"><strong>Abschluss:</strong> Realschulabschluss oder Abitur</div>
+        <div class="info-zeile"><strong>Wichtige Fächer/Noten:</strong> Erdkunde, Mathe, Englisch (Note 2–3 empfohlen)</div>
+        <div class="info-zeile"><strong>Dauer:</strong> 3 Jahre (dual)</div>
+        <div class="info-zeile"><strong>Vergütung (ca.):</strong> 1.000 € – 1.250 € brutto</div>
+      </div>
+      <div class="inhalt-box">
+        <strong>Ausbildungsinhalt:</strong> Warentransporte per Lkw, Schiff, Bahn oder Flugzeug weltweit planen, Preise kalkulieren und Zollpapiere erstellen.
+      </div>
+    </div>
+
+    <!-- ==================== BANK & FINANZEN ==================== -->
+    <div class="beruf-karte" data-abteilung="bank">
+      <div>
+        <span class="branche-tag tag-bank">Bank & Finanzen</span>
+        <h2>Bankkaufmann/-frau</h2>
+        <div class="info-zeile"><strong>Abschluss:</strong> Realschulabschluss oder Abitur</div>
+        <div class="info-zeile"><strong>Wichtige Fächer/Noten:</strong> Mathe, Deutsch, Wirtschaft/Politik (Note 2 empfohlen)</div>
+        <div class="info-zeile"><strong>Dauer:</strong> 2,5 – 3 Jahre (dual)</div>
+        <div class="info-zeile"><strong>Vergütung (ca.):</strong> 1.150 € – 1.350 € brutto</div>
+      </div>
+      <div class="inhalt-box">
+        <strong>Ausbildungsinhalt:</strong> Kunden zu Konten, Krediten, Geldanlagen (Aktien/Fonds) und Baufinanzierungen beraten sowie Zahlungsverkehr abwickeln.
+      </div>
+    </div>
+
+    <div class="beruf-karte" data-abteilung="bank">
+      <div>
+        <span class="branche-tag tag-bank">Bank & Finanzen</span>
+        <h2>Kaufmann/-frau für Versicherungen & Finanzanlagen</h2>
+        <div class="info-zeile"><strong>Abschluss:</strong> Realschulabschluss oder Abitur</div>
+        <div class="info-zeile"><strong>Wichtige Fächer/Noten:</strong> Mathe, Deutsch, Wirtschaft (Note 2–3 empfohlen)</div>
+        <div class="info-zeile"><strong>Dauer:</strong> 3 Jahre (dual)</div>
+        <div class="info-zeile"><strong>Vergütung (ca.):</strong> 1.150 € – 1.350 € brutto</div>
+      </div>
+      <div class="inhalt-box">
+        <strong>Ausbildungsinhalt:</strong> Kunden zu Versicherungen und Altersvorsorge beraten, Verträge ausarbeiten und bei Unfällen oder Schäden helfen.
+      </div>
+    </div>
+
+    <div class="beruf-karte" data-abteilung="bank">
+      <div>
+        <span class="branche-tag tag-bank">Bank & Finanzen</span>
+        <h2>Steuerfachangestellte/r</h2>
+        <div class="info-zeile"><strong>Abschluss:</strong> Realschulabschluss oder Abitur</div>
+        <div class="info-zeile"><strong>Wichtige Fächer/Noten:</strong> Mathe, Deutsch, Wirtschaft (Note 2 empfohlen)</div>
+        <div class="info-zeile"><strong>Dauer:</strong> 3 Jahre (dual)</div>
+        <div class="info-zeile"><strong>Vergütung (ca.):</strong> 1.050 € – 1.300 € brutto</div>
+      </div>
+      <div class="inhalt-box">
+        <strong>Ausbildungsinhalt:</strong> Steuererklärungen für Firmen und Privatpersonen vorbereiten, Buchführung erledigen und Lohnabrechnungen erstellen.
+      </div>
+    </div>
+
+  </main>
+
+  <footer>
+    <p>Hinweis: Die genannten Noten und Abschlüsse sind Empfehlungen der Ausbildungsbetriebe – mit einem guten Praktikum oder Einstellungstest hat man oft auch mit anderen Noten gute Chancen.</p>
+  </footer>
+
+  <script>
+    const suchfeld = document.getElementById('suchfeld');
+    const tabButtons = document.querySelectorAll('.tab-btn');
+    const karten = document.querySelectorAll('.beruf-karte');
+    const aktuellerTitel = document.getElementById('aktueller-titel');
+    const trefferZaehler = document.getElementById('treffer-zaehler');
+
+    let aktiveAbteilung = 'alle';
+
+    function ansichtAktualisieren() {
+      const suchtext = suchfeld.value.toLowerCase();
+      let sichtbareKarten = 0;
+
+      karten.forEach(karte => {
+        const kartenText = karte.textContent.toLowerCase();
+        const kartenAbteilung = karte.getAttribute('data-abteilung');
+
+        const passtAbteilung = aktiveAbteilung === 'alle' || kartenAbteilung === aktiveAbteilung;
+        const passtSuche = kartenText.includes(suchtext);
+
+        if (passtAbteilung && passtSuche) {
+          karte.style.display = 'flex';
+          sichtbareKarten++;
+        } else {
+          karte.style.display = 'none';
+        }
+      });
+
+      trefferZaehler.textContent = sichtbareKarten + (sichtbareKarten === 1 ? ' Beruf' : ' Berufe');
+    }
+
+    tabButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        tabButtons.forEach(btn => btn.classList.remove('aktiv'));
+        button.classList.add('aktiv');
+
+        aktiveAbteilung = button.getAttribute('data-abteilung');
+        aktuellerTitel.textContent = button.textContent;
+        ansichtAktualisieren();
+      });
+    });
+
+    suchfeld.addEventListener('input', ansichtAktualisieren);
+  </script>
+
+</body>
+</html>
